@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Glass Admin | Service Operations Platform</title>
+    <meta name="description" content="Learn how Glass Admin helps service teams manage launches, response times, and customer visibility from one control tower.">
+    <meta name="author" content="Volatile | Solutions">
+    <meta name="creator" content="Anthony Volatile">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="glass-admin-style.css">
+    <style>
+        /* About Page Specific Styles */
+        .about-page {
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .about-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .about-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .about-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--emerald), var(--gold));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .about-logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: left center;
+            display: block;
+        }
+
+        .about-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .about-hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--emerald-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Stats Grid */
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .about-stat {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: all var(--transition-normal);
+        }
+
+        .about-stat:hover {
+            background: var(--glass-hover);
+            transform: translateY(-5px);
+        }
+
+        .about-stat-value {
+            font-family: 'Space Mono', monospace;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--emerald-light);
+            margin-bottom: 8px;
+        }
+
+        .about-stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Features Grid */
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: all var(--transition-normal);
+        }
+
+        .feature-card:hover {
+            background: var(--glass-hover);
+            transform: translateY(-5px);
+            border-color: var(--emerald-light);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(212, 165, 116, 0.1));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .feature-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--emerald-light);
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Templates Grid */
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .template-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .template-card:hover {
+            background: var(--glass-hover);
+            transform: translateY(-5px);
+            border-color: var(--emerald-light);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .template-thumb {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+			object-position: top;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .template-info {
+            padding: 20px;
+        }
+
+        .template-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .template-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.15), rgba(212, 165, 116, 0.15));
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cta-section h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .cta-section p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-buttons .btn {
+            padding: 14px 28px;
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--glass-hover);
+            border-color: var(--emerald-light);
+        }
+
+        /* About Footer */
+        .about-footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .about-footer a {
+            color: var(--emerald-light);
+        }
+
+        .about-footer a:hover {
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .templates-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-hero h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-header {
+                padding: 15px 20px;
+            }
+            .about-container {
+                padding: 40px 20px;
+            }
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .templates-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-hero h1 {
+                font-size: 28px;
+            }
+            .about-hero p {
+                font-size: 16px;
+            }
+            .cta-section {
+                padding: 30px 20px;
+            }
+            .cta-buttons {
+                flex-direction: column;
+            }
+            .cta-buttons .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+            .about-stat-value {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="about-page">
+        <!-- Header -->
+        <header class="about-header">
+            <a href="index.html" class="about-logo">
+                <div class="about-logo-icon"><img src="assets/company-logo.png" alt="Glass Admin logo"></div>
+                Glass Admin
+            </a>
+            <div class="about-nav">
+                <button class="nav-btn" id="theme-toggle" title="Toggle Light/Dark Mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/>
+                        <path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/>
+                        <path d="M2 12h2"/><path d="M20 12h2"/>
+                        <path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <a href="register.html" class="btn btn-primary" style="padding: 10px 20px;">Book a Demo</a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="about-container">
+            <!-- Hero Section -->
+            <section class="about-hero">
+                <h1>Control tower software for service operations teams</h1>
+                <p>Glass Admin helps field service, maintenance, and delivery teams launch faster, resolve issues sooner, and keep customers informed from one live command center.</p>
+            </section>
+
+            <!-- Stats -->
+            <section class="about-stats">
+                <div class="about-stat">
+                    <div class="about-stat-value">1,240</div>
+                    <div class="about-stat-label">Active Accounts</div>
+                </div>
+                <div class="about-stat">
+                    <div class="about-stat-value">34</div>
+                    <div class="about-stat-label">States Live</div>
+                </div>
+                <div class="about-stat">
+                    <div class="about-stat-value">99.96%</div>
+                    <div class="about-stat-label">Platform Uptime</div>
+                </div>
+                <div class="about-stat">
+                    <div class="about-stat-value">14</div>
+                    <div class="about-stat-label">Day Launch Window</div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <h2 class="section-title">Why teams choose Glass Admin</h2>
+            <section class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3>Dispatch Visibility</h3>
+                    <p>See live route load, exception volume, and team coverage without jumping between tabs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/>
+                        </svg>
+                    </div>
+                    <h3>Customer Updates</h3>
+                    <p>Trigger branded ETAs, arrival notices, and completion messages from one workflow layer.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                    </div>
+                    <h3>Fast Rollouts</h3>
+                    <p>Launch new branches, vendors, or regions with repeatable playbooks instead of spreadsheets.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </div>
+                    <h3>Open Integrations</h3>
+                    <p>Connect billing, CRM, carrier, and support tools without forcing teams into a rebuild.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h3>SLA Monitoring</h3>
+                    <p>Catch missed response windows early with alerts tied to the queue, region, and account owner.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <h3>Weekly Releases</h3>
+                    <p>Ship operational improvements continuously without disrupting the managers using the platform.</p>
+                </div>
+            </section>
+
+            <!-- Platform Modules -->
+            <h2 class="section-title">Platform Modules</h2>
+            <section class="templates-grid">
+                <a href="index.html" class="template-card">
+                    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20800%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%23059669%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23d4a574%27/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%271200%27%20height%3D%27800%27%20fill%3D%27%2308120d%27/%3E%3Crect%20x%3D%2770%27%20y%3D%2770%27%20width%3D%271060%27%20height%3D%27660%27%20rx%3D%2740%27%20fill%3D%27url%28%23g%29%27%20fill-opacity%3D%27.18%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.18%29%27/%3E%0A%3Crect%20x%3D%27120%27%20y%3D%27140%27%20width%3D%27340%27%20height%3D%2728%27%20rx%3D%2714%27%20fill%3D%27rgba%28255%2C255%2C255%2C.78%29%27/%3E%3Crect%20x%3D%27120%27%20y%3D%27200%27%20width%3D%27220%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27rgba%28255%2C255%2C255%2C.45%29%27/%3E%0A%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27430%27%20height%3D%27290%27%20rx%3D%2728%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27590%27%20y%3D%27280%27%20width%3D%27240%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27860%27%20y%3D%27280%27%20width%3D%27180%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27590%27%20y%3D%27440%27%20width%3D%27450%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Cpath%20d%3D%27M180%20470%20C240%20390%20320%20520%20390%20420%20S500%20360%20530%20470%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%2716%27%20stroke-linecap%3D%27round%27/%3E%0A%3Ccircle%20cx%3D%27850%27%20cy%3D%27345%27%20r%3D%2742%27%20fill%3D%27rgba%28255%2C255%2C255%2C.82%29%27/%3E%3Ccircle%20cx%3D%27950%27%20cy%3D%27345%27%20r%3D%2742%27%20fill%3D%27rgba%28255%2C255%2C255%2C.3%29%27/%3E%0A%3Crect%20x%3D%27645%27%20y%3D%27485%27%20width%3D%27240%27%20height%3D%2722%27%20rx%3D%2711%27%20fill%3D%27rgba%28255%2C255%2C255%2C.75%29%27/%3E%3Crect%20x%3D%27645%27%20y%3D%27530%27%20width%3D%27320%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27rgba%28255%2C255%2C255%2C.35%29%27/%3E%0A%3Ctext%20x%3D%27120%27%20y%3D%27660%27%20fill%3D%27white%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2766%27%20font-weight%3D%27700%27%3EDispatch%20Board%3C/text%3E%3C/svg%3E" alt="Operations command center preview with queue health, dispatch coverage, and revenue cards" class="template-thumb">
+                    <div class="template-info">
+                        <h3>Dispatch Board</h3>
+                        <p>Monitor account health, launch load, and unresolved issues in one executive command view.</p>
+                    </div>
+                </a>
+                <a href="analytics.html" class="template-card">
+                    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20800%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%230f766e%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23f59e0b%27/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%271200%27%20height%3D%27800%27%20fill%3D%27%2308120d%27/%3E%3Crect%20x%3D%2770%27%20y%3D%2770%27%20width%3D%271060%27%20height%3D%27660%27%20rx%3D%2740%27%20fill%3D%27url%28%23g%29%27%20fill-opacity%3D%27.18%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.18%29%27/%3E%0A%3Crect%20x%3D%27120%27%20y%3D%27140%27%20width%3D%27340%27%20height%3D%2728%27%20rx%3D%2714%27%20fill%3D%27rgba%28255%2C255%2C255%2C.78%29%27/%3E%3Crect%20x%3D%27120%27%20y%3D%27200%27%20width%3D%27220%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27rgba%28255%2C255%2C255%2C.45%29%27/%3E%0A%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27430%27%20height%3D%27290%27%20rx%3D%2728%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27590%27%20y%3D%27280%27%20width%3D%27240%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27860%27%20y%3D%27280%27%20width%3D%27180%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27590%27%20y%3D%27440%27%20width%3D%27450%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Cpath%20d%3D%27M180%20470%20C240%20390%20320%20520%20390%20420%20S500%20360%20530%20470%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%2716%27%20stroke-linecap%3D%27round%27/%3E%0A%3Ccircle%20cx%3D%27850%27%20cy%3D%27345%27%20r%3D%2742%27%20fill%3D%27rgba%28255%2C255%2C255%2C.82%29%27/%3E%3Ccircle%20cx%3D%27950%27%20cy%3D%27345%27%20r%3D%2742%27%20fill%3D%27rgba%28255%2C255%2C255%2C.3%29%27/%3E%0A%3Crect%20x%3D%27645%27%20y%3D%27485%27%20width%3D%27240%27%20height%3D%2722%27%20rx%3D%2711%27%20fill%3D%27rgba%28255%2C255%2C255%2C.75%29%27/%3E%3Crect%20x%3D%27645%27%20y%3D%27530%27%20width%3D%27320%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27rgba%28255%2C255%2C255%2C.35%29%27/%3E%0A%3Ctext%20x%3D%27120%27%20y%3D%27660%27%20fill%3D%27white%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2766%27%20font-weight%3D%27700%27%3EETA%20Engine%3C/text%3E%3C/svg%3E" alt="Forecasting view showing demand, lead velocity, and channel performance" class="template-thumb">
+                    <div class="template-info">
+                        <h3>ETA Engine</h3>
+                        <p>Forecast demand, staffing pressure, and conversion shifts before they affect service levels.</p>
+                    </div>
+                </a>
+                <a href="settings.html" class="template-card">
+                    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20800%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%232563eb%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2322c55e%27/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%271200%27%20height%3D%27800%27%20fill%3D%27%2308120d%27/%3E%3Crect%20x%3D%2770%27%20y%3D%2770%27%20width%3D%271060%27%20height%3D%27660%27%20rx%3D%2740%27%20fill%3D%27url%28%23g%29%27%20fill-opacity%3D%27.18%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.18%29%27/%3E%0A%3Crect%20x%3D%27120%27%20y%3D%27140%27%20width%3D%27340%27%20height%3D%2728%27%20rx%3D%2714%27%20fill%3D%27rgba%28255%2C255%2C255%2C.78%29%27/%3E%3Crect%20x%3D%27120%27%20y%3D%27200%27%20width%3D%27220%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27rgba%28255%2C255%2C255%2C.45%29%27/%3E%0A%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27430%27%20height%3D%27290%27%20rx%3D%2728%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27590%27%20y%3D%27280%27%20width%3D%27240%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27860%27%20y%3D%27280%27%20width%3D%27180%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27590%27%20y%3D%27440%27%20width%3D%27450%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Cpath%20d%3D%27M180%20470%20C240%20390%20320%20520%20390%20420%20S500%20360%20530%20470%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%2716%27%20stroke-linecap%3D%27round%27/%3E%0A%3Ccircle%20cx%3D%27850%27%20cy%3D%27345%27%20r%3D%2742%27%20fill%3D%27rgba%28255%2C255%2C255%2C.82%29%27/%3E%3Ccircle%20cx%3D%27950%27%20cy%3D%27345%27%20r%3D%2742%27%20fill%3D%27rgba%28255%2C255%2C255%2C.3%29%27/%3E%0A%3Crect%20x%3D%27645%27%20y%3D%27485%27%20width%3D%27240%27%20height%3D%2722%27%20rx%3D%2711%27%20fill%3D%27rgba%28255%2C255%2C255%2C.75%29%27/%3E%3Crect%20x%3D%27645%27%20y%3D%27530%27%20width%3D%27320%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27rgba%28255%2C255%2C255%2C.35%29%27/%3E%0A%3Ctext%20x%3D%27120%27%20y%3D%27660%27%20fill%3D%27white%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2766%27%20font-weight%3D%27700%27%3ESLA%20Alerts%3C/text%3E%3C/svg%3E" alt="Alerting module preview with breached thresholds and escalation summaries" class="template-thumb">
+                    <div class="template-info">
+                        <h3>SLA Alerts</h3>
+                        <p>Escalate response-risk accounts instantly with routing rules tied to priority and ownership.</p>
+                    </div>
+                </a>
+                <a href="users.html" class="template-card">
+                    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20800%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%237c3aed%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23f97316%27/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%271200%27%20height%3D%27800%27%20fill%3D%27%2308120d%27/%3E%3Crect%20x%3D%2770%27%20y%3D%2770%27%20width%3D%271060%27%20height%3D%27660%27%20rx%3D%2740%27%20fill%3D%27url%28%23g%29%27%20fill-opacity%3D%27.18%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.18%29%27/%3E%0A%3Crect%20x%3D%27120%27%20y%3D%27140%27%20width%3D%27340%27%20height%3D%2728%27%20rx%3D%2714%27%20fill%3D%27rgba%28255%2C255%2C255%2C.78%29%27/%3E%3Crect%20x%3D%27120%27%20y%3D%27200%27%20width%3D%27220%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27rgba%28255%2C255%2C255%2C.45%29%27/%3E%0A%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27430%27%20height%3D%27290%27%20rx%3D%2728%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27590%27%20y%3D%27280%27%20width%3D%27240%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27860%27%20y%3D%27280%27%20width%3D%27180%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27590%27%20y%3D%27440%27%20width%3D%27450%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Cpath%20d%3D%27M180%20470%20C240%20390%20320%20520%20390%20420%20S500%20360%20530%20470%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%2716%27%20stroke-linecap%3D%27round%27/%3E%0A%3Ccircle%20cx%3D%27850%27%20cy%3D%27345%27%20r%3D%2742%27%20fill%3D%27rgba%28255%2C255%2C255%2C.82%29%27/%3E%3Ccircle%20cx%3D%27950%27%20cy%3D%27345%27%20r%3D%2742%27%20fill%3D%27rgba%28255%2C255%2C255%2C.3%29%27/%3E%0A%3Crect%20x%3D%27645%27%20y%3D%27485%27%20width%3D%27240%27%20height%3D%2722%27%20rx%3D%2711%27%20fill%3D%27rgba%28255%2C255%2C255%2C.75%29%27/%3E%3Crect%20x%3D%27645%27%20y%3D%27530%27%20width%3D%27320%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27rgba%28255%2C255%2C255%2C.35%29%27/%3E%0A%3Ctext%20x%3D%27120%27%20y%3D%27660%27%20fill%3D%27white%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2766%27%20font-weight%3D%27700%27%3EPartner%20Hub%3C/text%3E%3C/svg%3E" alt="Team permissions view with roles, invites, and activity history" class="template-thumb">
+                    <div class="template-info">
+                        <h3>Partner Hub</h3>
+                        <p>Give dispatch, support, and success teams the right access without compromising oversight.</p>
+                    </div>
+                </a>
+                <a href="settings.html" class="template-card">
+                    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20800%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%23db2777%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2314b8a6%27/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%271200%27%20height%3D%27800%27%20fill%3D%27%2308120d%27/%3E%3Crect%20x%3D%2770%27%20y%3D%2770%27%20width%3D%271060%27%20height%3D%27660%27%20rx%3D%2740%27%20fill%3D%27url%28%23g%29%27%20fill-opacity%3D%27.18%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.18%29%27/%3E%0A%3Crect%20x%3D%27120%27%20y%3D%27140%27%20width%3D%27340%27%20height%3D%2728%27%20rx%3D%2714%27%20fill%3D%27rgba%28255%2C255%2C255%2C.78%29%27/%3E%3Crect%20x%3D%27120%27%20y%3D%27200%27%20width%3D%27220%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27rgba%28255%2C255%2C255%2C.45%29%27/%3E%0A%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27430%27%20height%3D%27290%27%20rx%3D%2728%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27590%27%20y%3D%27280%27%20width%3D%27240%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27860%27%20y%3D%27280%27%20width%3D%27180%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27590%27%20y%3D%27440%27%20width%3D%27450%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Cpath%20d%3D%27M180%20470%20C240%20390%20320%20520%20390%20420%20S500%20360%20530%20470%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%2716%27%20stroke-linecap%3D%27round%27/%3E%0A%3Ccircle%20cx%3D%27850%27%20cy%3D%27345%27%20r%3D%2742%27%20fill%3D%27rgba%28255%2C255%2C255%2C.82%29%27/%3E%3Ccircle%20cx%3D%27950%27%20cy%3D%27345%27%20r%3D%2742%27%20fill%3D%27rgba%28255%2C255%2C255%2C.3%29%27/%3E%0A%3Crect%20x%3D%27645%27%20y%3D%27485%27%20width%3D%27240%27%20height%3D%2722%27%20rx%3D%2711%27%20fill%3D%27rgba%28255%2C255%2C255%2C.75%29%27/%3E%3Crect%20x%3D%27645%27%20y%3D%27530%27%20width%3D%27320%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27rgba%28255%2C255%2C255%2C.35%29%27/%3E%0A%3Ctext%20x%3D%27120%27%20y%3D%27660%27%20fill%3D%27white%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2766%27%20font-weight%3D%27700%27%3EBilling%20Ops%3C/text%3E%3C/svg%3E" alt="Billing and account controls with invoices, payment details, and contract actions" class="template-thumb">
+                    <div class="template-info">
+                        <h3>Billing Ops</h3>
+                        <p>Track invoices, renewals, and payment exceptions without losing the account context.</p>
+                    </div>
+                </a>
+                <a href="register.html" class="template-card">
+                    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20800%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%230ea5e9%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2384cc16%27/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%271200%27%20height%3D%27800%27%20fill%3D%27%2308120d%27/%3E%3Crect%20x%3D%2770%27%20y%3D%2770%27%20width%3D%271060%27%20height%3D%27660%27%20rx%3D%2740%27%20fill%3D%27url%28%23g%29%27%20fill-opacity%3D%27.18%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.18%29%27/%3E%0A%3Crect%20x%3D%27120%27%20y%3D%27140%27%20width%3D%27340%27%20height%3D%2728%27%20rx%3D%2714%27%20fill%3D%27rgba%28255%2C255%2C255%2C.78%29%27/%3E%3Crect%20x%3D%27120%27%20y%3D%27200%27%20width%3D%27220%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27rgba%28255%2C255%2C255%2C.45%29%27/%3E%0A%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27430%27%20height%3D%27290%27%20rx%3D%2728%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27590%27%20y%3D%27280%27%20width%3D%27240%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27860%27%20y%3D%27280%27%20width%3D%27180%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Crect%20x%3D%27590%27%20y%3D%27440%27%20width%3D%27450%27%20height%3D%27130%27%20rx%3D%2724%27%20fill%3D%27rgba%28255%2C255%2C255%2C.1%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.12%29%27/%3E%0A%3Cpath%20d%3D%27M180%20470%20C240%20390%20320%20520%20390%20420%20S500%20360%20530%20470%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%2716%27%20stroke-linecap%3D%27round%27/%3E%0A%3Ccircle%20cx%3D%27850%27%20cy%3D%27345%27%20r%3D%2742%27%20fill%3D%27rgba%28255%2C255%2C255%2C.82%29%27/%3E%3Ccircle%20cx%3D%27950%27%20cy%3D%27345%27%20r%3D%2742%27%20fill%3D%27rgba%28255%2C255%2C255%2C.3%29%27/%3E%0A%3Crect%20x%3D%27645%27%20y%3D%27485%27%20width%3D%27240%27%20height%3D%2722%27%20rx%3D%2711%27%20fill%3D%27rgba%28255%2C255%2C255%2C.75%29%27/%3E%3Crect%20x%3D%27645%27%20y%3D%27530%27%20width%3D%27320%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27rgba%28255%2C255%2C255%2C.35%29%27/%3E%0A%3Ctext%20x%3D%27120%27%20y%3D%27660%27%20fill%3D%27white%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2766%27%20font-weight%3D%27700%27%3EMobile%20Proof%3C/text%3E%3C/svg%3E" alt="Onboarding screen showing workspace creation and secure access setup" class="template-thumb">
+                    <div class="template-info">
+                        <h3>Mobile Proof</h3>
+                        <p>Roll out new workspaces quickly with secure onboarding and clean access controls from day one.</p>
+                    </div>
+                </a>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section">
+                <h2>See Glass Admin in action</h2>
+                <p>Book a walkthrough or create a workspace to centralize launches, escalations, and customer visibility.</p>
+                <div class="cta-buttons">
+                    <a href="register.html" class="btn btn-primary">Create Workspace</a>
+                    <a href="analytics.html" class="btn btn-secondary">View Analytics</a>
+                </div>
+            </section>
+        </div>
+
+        <footer class="about-footer">
+            <p>Designed &amp; developed by <a href="https://www.volatile-solutions.netlify.app" target="_blank" rel="noopener noreferrer">Volatile | Solutions</a> | <a href="https://www.linkedin.com/in/anthony-volatile" target="_blank" rel="noopener noreferrer">LinkedIn</a> | <a href="https://github.com/AVolatile" target="_blank" rel="noopener noreferrer">GitHub</a> | &copy; 2026 Volatile | Solutions. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="glass-admin-script.js"></script>
+</body>
+</html>
